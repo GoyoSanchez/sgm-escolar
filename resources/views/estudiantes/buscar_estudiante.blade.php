@@ -1,8 +1,6 @@
-<x-header />
-<x-dashboard>
-    <x-slot name="seccion">{{$seccion}}</x-slot>
-    <x-slot name="vistaActiva">{{$vistaActiva}}</x-slot>
-</x-dashboard>
+@extends('components.app')
+
+@section('content')
 
 <x-titulos>
     <x-slot name="titulo">Buscar Estudiante</x-slot>
@@ -28,22 +26,20 @@
     </div>
 </div>
 
+@endsection
 
-<x-footer>
-    <x-slot name="scripts">
+@section('scripts')
 
-        @if (session('error'))
-            <script>
-                    Swal.fire({
-                        icon: "error",
-                        title: "Oops...",
-                        text: "{{session('error')}}"
-                    });
-            </script>
-            @php
-                session()->forget('error');
-            @endphp
-         @endif
-
-    </x-slot>
-</x-footer>
+    @if (session('error'))
+        <script>
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "{{session('error')}}"
+            });
+        </script>
+        @php
+            session()->forget('error');
+        @endphp
+    @endif
+@endsection
